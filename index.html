@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>STUDORA NEET ELITE</title>
+
+<style>
+:root{
+ --blue:#315bea;
+ --navy:#17264c;
+ --bg:#f5f7fc;
+ --muted:#78849a;
+ --line:#e9edf5;
+ --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:#18243b;
+ padding-bottom:80px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ height:68px;background:white;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 5%;border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.logo small{font-size:9px;display:block;letter-spacing:3px;color:#74809a}
+.avatar{background:#edf1ff;color:var(--blue);
+ border-radius:50%;padding:12px}
+main{max-width:1200px;margin:auto}
+.page{display:none;padding:22px 5% 30px}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(120deg,#182b65,#315bea);
+ color:white;border-radius:22px;padding:30px;
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"🧬";position:absolute;right:15px;bottom:-20px;
+ font-size:110px;opacity:.18
+}
+.hero h1{font-size:29px;max-width:600px;line-height:1.2}
+.hero p{margin-top:12px;color:#e0e8ff;line-height:1.6}
+.primary{
+ background:white;color:var(--blue);border:0;
+ padding:12px 18px;border-radius:10px;font-weight:bold;
+ margin-top:20px;
+}
+.blue-btn{
+ background:var(--blue);color:white;border:0;
+ padding:12px 17px;border-radius:10px;font-weight:bold;
+}
+.outline-btn{
+ background:white;border:1px solid var(--line);
+ color:var(--blue);padding:10px 14px;border-radius:9px;
+}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin:27px 0 15px;
+}
+.section-head h2{font-size:20px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.card{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:17px;min-width:0;
+}
+.card h3{font-size:16px;margin:8px 0}
+.card p{font-size:12px;color:var(--muted);line-height:1.5}
+.art{
+ height:100px;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:53px;margin-bottom:13px;
+ background:linear-gradient(135deg,#e9efff,#f7f9ff);
+}
+.bio{background:linear-gradient(135deg,#e4f8ed,#f5fff8)}
+.phy{background:linear-gradient(135deg,#e5efff,#f6f9ff)}
+.chem{background:linear-gradient(135deg,#fff0e7,#fffaf5)}
+.search{
+ width:100%;padding:14px;border:1px solid var(--line);
+ border-radius:11px;background:white;outline:none;
+}
+select,input,textarea{
+ border:1px solid var(--line);border-radius:10px;
+ padding:12px;background:white;width:100%;outline:none;
+ color:#17243c;
+}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 7px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stat{
+ background:white;padding:17px;border-radius:14px;
+ border:1px solid var(--line);
+}
+.stat strong{font-size:24px;color:var(--blue);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.tag{
+ display:inline-block;padding:6px 9px;
+ border-radius:20px;background:#edf1ff;
+ color:var(--blue);font-size:11px;margin:4px 3px 4px 0;
+}
+.lesson{
+ padding:15px;background:white;border:1px solid var(--line);
+ border-radius:13px;margin:12px 0;
+}
+.lesson h3{font-size:15px;margin-bottom:7px}
+.lesson button{margin-top:10px}
+.list-item{
+ background:white;padding:14px;border-radius:12px;
+ border:1px solid var(--line);margin:9px 0;
+}
+.quiz-option{
+ display:block;padding:12px;border:1px solid var(--line);
+ border-radius:10px;margin:9px 0;cursor:pointer;
+ font-size:14px;font-weight:normal;
+}
+.quiz-option:has(input:checked){
+ background:#edf1ff;border-color:var(--blue)
+}
+.quiz-option input{width:auto;margin-right:8px}
+.progress{
+ background:#edf0f7;height:9px;border-radius:20px;
+ overflow:hidden;margin-top:10px
+}
+.progress div{height:100%;background:var(--blue);width:0%}
+.video{
+ width:100%;aspect-ratio:16/9;border:0;
+ border-radius:13px;background:#111;
+}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:white;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;
+ padding:10px 3%;z-index:20;
+}
+nav button{
+ border:0;background:transparent;color:#7b879c;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:4px;
+}
+nav button span{font-size:20px}
+nav button.selected{color:var(--blue);font-weight:bold}
+.hidden{display:none!important}
+.result{padding:16px;background:#edf7f0;border-radius:12px;margin-top:15px}
+footer{text-align:center;padding:30px;color:#929bad;font-size:11px}
+@media(min-width:750px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{padding:55px}
+ .hero h1{font-size:42px}
+ .page{padding-top:32px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">STUDORA.<small>NEET ELITE</small></div>
+ <div class="row">
+  <span class="tag">FREE LEARNING</span>
+  <div class="avatar">👤</div>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="hero">
+  <span class="tag">YOUR NEET JOURNEY STARTS HERE</span>
+  <h1>Dream Big.<br>Study Smart. Become a Doctor.</h1>
+  <p>One learning destination for NEET Class 11, Class 12 and droppers.</p>
+  <button class="primary" onclick="go('classes')">Explore Classes →</button>
+ </div>
+
+ <div class="section-head">
+  <h2>Your Dashboard</h2>
+  <span class="tag">NEET PREPARATION</span>
+ </div>
+
+ <div class="grid">
+  <div class="stat"><strong id="totalTests">0</strong><span>Tests attempted</span></div>
+  <div class="stat"><strong id="bestScore">0%</strong><span>Best test score</span></div>
+  <div class="stat"><strong id="savedNotes">0</strong><span>Saved notes</span></div>
+ </div>
+
+ <div class="section-head"><h2>Continue Learning</h2></div>
+ <div class="grid">
+  <div class="card" onclick="go('biology')">
+   <div class="art bio">🧬</div><h3>Biology</h3><p>Botany and Zoology</p>
+  </div>
+  <div class="card" onclick="go('physics')">
+   <div class="art phy">⚛️</div><h3>Physics</h3><p>Concepts and numericals</p>
+  </div>
+  <div class="card" onclick="go('chemistry')">
+   <div class="art chem">🧪</div><h3>Chemistry</h3><p>Physical, Organic and Inorganic</p>
+  </div>
+ </div>
+
+ <div class="section-head"><h2>Daily Challenge</h2></div>
+ <div class="card">
+  <h3>📝 Today's NEET Practice</h3>
+  <p>Test your understanding with today's practice questions.</p>
+  <button class="blue-btn" onclick="startTest('daily')">Start Daily Test →</button>
+ </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes" class="page">
+ <h2>🎓 NEET Learning Centre</h2>
+ <p class="muted">Choose your preparation level.</p><br>
+ <div class="grid">
+  <div class="card"><div class="art">📘</div><h3>Class 11</h3><p>Build your foundation.</p><button class="blue-btn" onclick="chooseLevel('Class 11')">Explore</button></div>
+  <div class="card"><div class="art">📗</div><h3>Class 12</h3><p>Complete your syllabus.</p><button class="blue-btn" onclick="chooseLevel('Class 12')">Explore</button></div>
+  <div class="card"><div class="art">🎯</div><h3>NEET Droppers</h3><p>Complete revision and practice.</p><button class="blue-btn" onclick="chooseLevel('Droppers')">Explore</button></div>
+ </div>
+ <div id="levelContent"></div>
+
+ <div class="section-head"><h2>Learning Academies</h2></div>
+ <div class="grid">
+  <div class="card"><div class="art">⚡</div><h3>Physics Wallah</h3><p>NEET educators and courses.</p><button class="outline-btn" onclick="academy('Physics Wallah')">View courses</button></div>
+  <div class="card"><div class="art">🎓</div><h3>Unacademy</h3><p>NEET classes and educators.</p><button class="outline-btn" onclick="academy('Unacademy')">View courses</button></div>
+  <div class="card"><div class="art">🏫</div><h3>ALLEN</h3><p>Medical entrance preparation.</p><button class="outline-btn" onclick="academy('ALLEN')">View courses</button></div>
+  <div class="card"><div class="art">📚</div><h3>Aakash</h3><p>NEET preparation resources.</p><button class="outline-btn" onclick="academy('Aakash')">View courses</button></div>
+  <div class="card"><div class="art">🚀</div><h3>Vedantu</h3><p>Online learning resources.</p><button class="outline-btn" onclick="academy('Vedantu')">View courses</button></div>
+  <div class="card"><div class="art">🧠</div><h3>Khan Academy</h3><p>Free concept lessons.</p><button class="outline-btn" onclick="academy('Khan Academy')">View courses</button></div>
+ </div>
+ <div id="academyContent"></div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="biology" class="page">
+ <h2>🧬 Biology Learning Library</h2>
+ <p class="muted">Botany and Zoology • NCERT-focused learning</p>
+ <div class="art bio">🌱 🧬 🔬</div>
+ <input class="search" placeholder="Search biology chapters..." oninput="filterTopics(this,'bioTopics')">
+ <div id="bioTopics"></div>
+</section>
+
+<section id="physics" class="page">
+ <h2>⚛️ Physics Learning Library</h2>
+ <p class="muted">Concepts, formulas and numerical practice</p>
+ <div class="art phy">⚡ 🔭 📐</div>
+ <input class="search" placeholder="Search physics chapters..." oninput="filterTopics(this,'phyTopics')">
+ <div id="phyTopics"></div>
+</section>
+
+<section id="chemistry" class="page">
+ <h2>🧪 Chemistry Learning Library</h2>
+ <p class="muted">Physical, Organic and Inorganic Chemistry</p>
+ <div class="art chem">🧪 ⚗️ 🧫</div>
+ <input class="search" placeholder="Search chemistry chapters..." oninput="filterTopics(this,'chemTopics')">
+ <div id="chemTopics"></div>
+</section>
+
+<!-- VIDEO CLASSROOM -->
+<section id="videos" class="page">
+ <h2>▶️ STUDORA Classroom</h2>
+ <p class="muted">Play permitted YouTube lessons inside this website.</p>
+ <div class="card">
+  <label>Video title</label>
+  <input id="videoTitle" placeholder="Example: Human Physiology - Lecture 1">
+  <label>YouTube video URL or video ID</label>
+  <input id="videoURL" placeholder="Paste a YouTube video link">
+  <button class="blue-btn" onclick="playVideo()">Play Lesson</button>
+  <div id="videoPlayer" style="margin-top:18px"></div>
+ </div>
+ <div class="section-head"><h2>How to find lessons</h2></div>
+ <div class="card">
+  <p>Choose your academy, teacher, subject and chapter. Add the permitted lesson's video URL to play it here. Not every YouTube video allows embedding.</p>
+  <button class="outline-btn" onclick="go('classes')">Browse academies</button>
+ </div>
+</section>
+
+<!-- TESTS -->
+<section id="tests" class="page">
+ <h2>📝 Test Centre</h2>
+ <p class="muted">Practice regularly and learn from your mistakes.</p>
+ <div class="grid">
+  <div class="card"><div class="art">📅</div><h3>Daily Test</h3><p>Daily practice questions.</p><button class="blue-btn" onclick="startTest('daily')">Start</button></div>
+  <div class="card"><div class="art">📖</div><h3>Chapter Test</h3><p>Test one chapter at a time.</p><button class="blue-btn" onclick="startTest('chapter')">Start</button></div>
+  <div class="card"><div class="art">🏆</div><h3>Mock Practice</h3><p>Mixed-subject practice test.</p><button class="blue-btn" onclick="startTest('mock')">Start</button></div>
+ </div>
+ <div id="testArea"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="page">
+ <h2>📚 My Study Notes</h2>
+ <div class="card">
+  <label>Note title</label>
+  <input id="noteTitle" placeholder="Example: Cell - Important points">
+  <label>Subject</label>
+  <select id="noteSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select>
+  <label>Your notes</label>
+  <textarea id="noteText" rows="5" placeholder="Write your revision notes here..."></textarea>
+  <button class="blue-btn" onclick="saveNote()">Save Note</button>
+ </div>
+ <div class="section-head"><h2>Saved Notes</h2></div>
+ <div id="noteList"></div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="page">
+ <h2>📅 Study Planner</h2>
+ <div class="card">
+  <label>Study date</label>
+  <input type="date" id="planDate">
+  <label>Subject</label>
+  <select id="planSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select>
+  <label>Study task</label>
+  <input id="planTask" placeholder="Example: Revise Cell chapter">
+  <button class="blue-btn" onclick="addPlan()">Add to planner</button>
+ </div>
+ <div class="section-head"><h2>Your Tasks</h2></div>
+ <div id="planList"></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="page">
+ <h2>📊 Performance Analytics</h2>
+ <p class="muted">Your saved practice-test results.</p><br>
+ <div class="grid">
+  <div class="stat"><strong id="pTests">0</strong><span>Tests completed</span></div>
+  <div class="stat"><strong id="pAverage">0%</strong><span>Average score</span></div>
+  <div class="stat"><strong id="pBest">0%</strong><span>Best score</span></div>
+ </div>
+ <div class="section-head"><h2>Recent Results</h2></div>
+ <div id="resultList"></div>
+</section>
+
+<!-- TUTOR -->
+<section id="tutor" class="page">
+ <h2>🤖 Study Doubt Assistant</h2>
+ <div class="card">
+  <div class="art">🧠</div>
+  <h3>Ask a NEET question</h3>
+  <p>This is a study-question workspace. Connect an AI service through a secure backend to enable actual AI answers.</p>
+  <label>Choose subject</label>
+  <select id="tutorSubject"><option>Biology</option><option>Physics</option><option>Chemistry</option></select>
+  <label>Your question</label>
+  <textarea id="tutorQuestion" rows="4" placeholder="Type your doubt here..."></textarea>
+  <button class="blue-btn" onclick="sendDoubt()">Prepare Question</button>
+  <div id="tutorResult"></div>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="selected" onclick="go('home',this)"><span>🏠</span>Home</button>
+ <button onclick="go('classes',this)"><span>🎓</span>Classes</button>
+ <button onclick="go('videos',this)"><span>▶️</span>Videos</button>
+ <button onclick="go('tests',this)"><span>📝</span>Tests</button>
+ <button onclick="go('progress',this)"><span>📊</span>Progress</button>
+ <button onclick="go('planner',this)"><span>📅</span>Planner</button>
+</nav>
+
+<footer>STUDORA NEET ELITE © 2026<br>Learn today. Serve tomorrow.</footer>
+
+<script>
+// NAVIGATION
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ window.scrollTo(0,0);
+ updateDashboard();
+}
+
+// SYLLABUS LIBRARY
+const topics={
+ bioTopics:[
+ ["Cell: The Unit of Life","Biology","Class 11"],
+ ["Biomolecules","Biology","Class 11"],
+ ["Cell Cycle and Cell Division","Biology","Class 11"],
+ ["Photosynthesis in Higher Plants","Biology","Class 11"],
+ ["Respiration in Plants","Biology","Class 11"],
+ ["Plant Growth and Development","Biology","Class 11"],
+ ["Breathing and Exchange of Gases","Biology","Class 11"],
+ ["Body Fluids and Circulation","Biology","Class 11"],
+ ["Excretory Products and their Elimination","Biology","Class 11"],
+ ["Locomotion and Movement","Biology","Class 11"],
+ ["Neural Control and Coordination","Biology","Class 11"],
+ ["Chemical Coordination and Integration","Biology","Class 11"],
+ ["Sexual Reproduction in Flowering Plants","Biology","Class 12"],
+ ["Human Reproduction","Biology","Class 12"],
+ ["Reproductive Health","Biology","Class 12"],
+ ["Principles of Inheritance and Variation","Biology","Class 12"],
+ ["Molecular Basis of Inheritance","Biology","Class 12"],
+ ["Evolution","Biology","Class 12"],
+ ["Human Health and Disease","Biology","Class 12"],
+ ["Microbes in Human Welfare","Biology","Class 12"],
+ ["Biotechnology: Principles and Processes","Biology","Class 12"],
+ ["Biotechnology and its Applications","Biology","Class 12"],
+ ["Organisms and Populations","Biology","Class 12"],
+ ["Ecosystem","Biology","Class 12"],
+ ["Biodiversity and Conservation","Biology","Class 12"]
+ ],
+ phyTopics:[
+ ["Units and Measurements","Physics","Class 11"],
+ ["Motion in a Straight Line","Physics","Class 11"],
+ ["Motion in a Plane","Physics","Class 11"],
+ ["Laws of Motion","Physics","Class 11"],
+ ["Work, Energy and Power","Physics","Class 11"],
+ ["System of Particles and Rotational Motion","Physics","Class 11"],
+ ["Gravitation","Physics","Class 11"],
+ ["Mechanical Properties of Solids","Physics","Class 11"],
+ ["Mechanical Properties of Fluids","Physics","Class 11"],
+ ["Thermal Properties of Matter","Physics","Class 11"],
+ ["Thermodynamics","Physics","Class 11"],
+ ["Oscillations","Physics","Class 11"],
+ ["Waves","Physics","Class 11"],
+ ["Electric Charges and Fields","Physics","Class 12"],
+ ["Electrostatic Potential and Capacitance","Physics","Class 12"],
+ ["Current Electricity","Physics","Class 12"],
+ ["Moving Charges and Magnetism","Physics","Class 12"],
+ ["Electromagnetic Induction","Physics","Class 12"],
+ ["Alternating Current","Physics","Class 12"],
+ ["Electromagnetic Waves","Physics","Class 12"],
+ ["Ray Optics and Optical Instruments","Physics","Class 12"],
+ ["Wave Optics","Physics","Class 12"],
+ ["Dual Nature of Radiation and Matter","Physics","Class 12"],
+ ["Atoms and Nuclei","Physics","Class 12"],
+ ["Semiconductor Electronics","Physics","Class 12"]
+ ],
+ chemTopics:[
+ ["Some Basic Concepts of Chemistry","Chemistry","Class 11"],
+ ["Structure of Atom","Chemistry","Class 11"],
+ ["Classification of Elements","Chemistry","Class 11"],
+ ["Chemical Bonding and Molecular Structure","Chemistry","Class 11"],
+ ["Chemical Thermodynamics","Chemistry","Class 11"],
+ ["Equilibrium","Chemistry","Class 11"],
+ ["Redox Reactions","Chemistry","Class 11"],
+ ["Organic Chemistry: Basic Principles","Chemistry","Class 11"],
+ ["Hydrocarbons","Chemistry","Class 11"],
+ ["Solutions","Chemistry","Class 12"],
+ ["Electrochemistry","Chemistry","Class 12"],
+ ["Chemical Kinetics","Chemistry","Class 12"],
+ ["The d- and f-Block Elements","Chemistry","Class 12"],
+ ["Coordination Compounds","Chemistry","Class 12"],
+ ["Haloalkanes and Haloarenes","Chemistry","Class 12"],
+ ["Alcohols, Phenols and Ethers","Chemistry","Class 12"],
+ ["Aldehydes, Ketones and Carboxylic Acids","Chemistry","Class 12"],
+ ["Amines","Chemistry","Class 12"],
+ ["Biomolecules","Chemistry","Class 12"]
+ ]
+};
+
+function renderTopics(){
+ Object.keys(topics).forEach(id=>{
+  document.getElementById(id).innerHTML=topics[id].map(t=>
+   `<div class="list-item topic" data-name="${t[0].toLowerCase()}">
+    <span class="tag">${t[2]}</span>
+    <h3>${t[0]}</h3>
+    <p class="muted">${t[1]} • Chapter library</p>
+    <button class="outline-btn" onclick="openTopic('${t[0].replace(/'/g,"\\'")}','${t[1]}')">Study chapter</button>
+   </div>`
+  ).join('');
+ });
+}
+function filterTopics(input,id){
+ let q=input.value.toLowerCase();
+ document.querySelectorAll('#'+id+' .topic').forEach(el=>{
+  el.style.display=el.dataset.name.includes(q)?'block':'none';
+ });
+}
+function openTopic(name,subject){
+ alert("Selected: "+name+"\nSubject: "+subject+"\n\nChoose the video classroom, notes or test section to study this chapter.");
+ go('videos');
+ document.getElementById('videoTitle').value=name;
+}
+
+// LEVEL AND ACADEMY
+function chooseLevel(level){
+ document.getElementById('levelContent').innerHTML=
+ `<div class="card" style="margin-top:20px">
+ <h3>${level} NEET Courses</h3>
+ <p>Select Biology, Physics or Chemistry to start.</p>
+ <div class="row" style="margin-top:15px">
+ <button class="blue-btn" onclick="go('biology')">Biology</button>
+ <button class="blue-btn" onclick="go('physics')">Physics</button>
+ <button class="blue-btn" onclick="go('chemistry')">Chemistry</button>
+ </div></div>`;
+}
+function academy(name){
+ document.getElementById('academyContent').innerHTML=
+ `<div class="card" style="margin-top:20px">
+ <h3>${name} NEET Academy</h3>
+ <p>Find an educator's permitted video lesson and add its video link in STUDORA Classroom.</p>
+ <button class="blue-btn" onclick="go('videos')">Open Classroom</button>
+ </div>`;
+}
+
+// VIDEO PLAYER
+function getVideoId(value){
+ try{
+  let u=new URL(value);
+  if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);
+  if(u.searchParams.get('v'))return u.searchParams.get('v');
+  let match=u.pathname.match(/\/(embed|shorts)\/([^/?]+)/);
+  return match?match[2]:'';
+ }catch(e){
+  return /^[a-zA-Z0-9_-]{11}$/.test(value)?value:'';
+ }
+}
+function playVideo(){
+ let title=document.getElementById('videoTitle').value;
+ let value=document.getElementById('videoURL').value.trim();
+ let id=getVideoId(value);
+ if(!id){alert('Please enter a valid YouTube video URL or ID.');return;}
+ document.getElementById('videoPlayer').innerHTML=
+ `<h3 style="margin-bottom:12px">${title||'NEET Lesson'}</h3>
+ <iframe class="video" src="https://www.youtube-nocookie.com/embed/${id}"
+ title="NEET Lesson" allowfullscreen
+ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+ <p class="muted" style="margin-top:10px">Video availability depends on the creator's embedding permissions.</p>`;
+}
+
+// QUESTION BANK
+const questions=[
+ {s:'Biology',q:'Which organelle is called the powerhouse of the cell?',o:['Ribosome','Mitochondrion','Golgi body','Lysosome'],a:1,e:'Mitochondria produce most cellular ATP through aerobic respiration.'},
+ {s:'Biology',q:'Which pigment is essential for photosynthesis?',o:['Haemoglobin','Chlorophyll','Melanin','Keratin'],a:1,e:'Chlorophyll absorbs light energy for photosynthesis.'},
+ {s:'Biology',q:'The functional unit of the kidney is:',o:['Neuron','Nephron','Alveolus','Villus'],a:1,e:'The nephron is the structural and functional unit of the kidney.'},
+ {s:'Biology',q:'Which molecule carries genetic information?',o:['DNA','Starch','Cellulose','Glycogen'],a:0,e:'DNA stores hereditary information in most organisms.'},
+ {s:'Physics',q:'The SI unit of force is:',o:['Joule','Watt','Newton','Pascal'],a:2,e:'Force is measured in newtons.'},
+ {s:'Physics',q:'Which quantity is a scalar?',o:['Velocity','Displacement','Acceleration','Speed'],a:3,e:'Speed has magnitude only; it has no direction.'},
+ {s:'Physics',q:'The SI unit of electric current is:',o:['Volt','Ampere','Ohm','Coulomb'],a:1,e:'Electric current is measured in amperes.'},
+ {s:'Physics',q:'Which law relates pressure and volume at constant temperature?',o:['Boyle law','Newton law','Ohm law','Faraday law'],a:0,e:'Boyle law states that pressure is inversely proportional to volume at constant temperature.'},
+ {s:'Chemistry',q:'The atomic number represents the number of:',o:['Neutrons','Protons','Shells','Molecules'],a:1,e:'Atomic number equals the number of protons.'},
+ {s:'Chemistry',q:'The pH of a neutral solution at 25°C is:',o:['1','5','7','14'],a:2,e:'A neutral aqueous solution has pH 7 at 25°C.'},
+ {s:'Chemistry',q:'Which bond involves sharing of electron pairs?',o:['Ionic','Covalent','Metallic','Hydrogen'],a:1,e:'Covalent bonds form through sharing of electron pairs.'},
+ {s:'Chemistry',q:'Avogadro constant is approximately:',o:['6.022 × 10²³','3 × 10⁸','9.8','1.6 × 10⁻¹⁹'],a:0,e:'One mole contains approximately 6.022 × 10²³ entities.'}
+];
+
+let currentQuestions=[];
+let currentMode='';
+let testStart=0;
+let timerHandle=null;
+
+function startTest(mode){
+ currentMode=mode;
+ let day=new Date().getDate();
+ currentQuestions=mode==='daily'
+  ?questions.filter((q,i)=>(i+day)%2===0).slice(0,6)
+  :questions.slice().sort(()=>Math.random()-.5).slice(0,10);
+ if(currentQuestions.length<5)currentQuestions=questions.slice(0,6);
+ testStart=Date.now();
+ renderTest();
+ go('tests');
+}
+function renderTest(){
+ let html=`<div class="card" style="margin-top:22px">
+ <div class="row" style="justify-content:space-between">
+ <h3>${currentMode==='daily'?'Daily Test':currentMode==='mock'?'Mock Practice':'Chapter Practice'}</h3>
+ <span class="tag">${currentQuestions.length} Questions</span>
+ </div>`;
+ currentQuestions.forEach((q,i)=>{
+  html+=`<div style="padding:17px 0;border-bottom:1px solid #eee">
+   <span class="tag">${q.s}</span>
+   <h3>${i+1}. ${q.q}</h3>
+   ${q.o.map((o,j)=>`<label class="quiz-option">
+    <input type="radio" name="answer${i}" value="${j}">${o}
+   </label>`).join('')}
+  </div>`;
+ });
+ html+=`<button class="blue-btn" onclick="submitTest()">Submit Answers</button>
+ <div id="testResult"></div></div>`;
+ document.getElementById('testArea').innerHTML=html;
+}
+function submitTest(){
+ let score=0,attempted=0,review='';
+ currentQuestions.forEach((q,i)=>{
+  let selected=document.querySelector(`input[name="answer${i}"]:checked`);
+  if(selected){
+   attempted++;
+   if(Number(selected.value)===q.a)score++;
+  }
+  review+=`<div class="list-item">
+   <b>${i+1}. ${q.q}</b>
+   <p>Correct answer: ${q.o[q.a]}</p>
+   <p class="muted">${q.e}</p>
+  </div>`;
+ });
+ let percent=Math.round(score/currentQuestions.length*100);
+ let history=JSON.parse(localStorage.getItem('studoraResults')||'[]');
+ history.unshift({date:new Date().toLocaleDateString(),score,total:currentQuestions.length,percent});
+ localStorage.setItem('studoraResults',JSON.stringify(history));
+ document.getElementById('testResult').innerHTML=
+ `<div class="result">
+ <h2>Your score: ${score}/${currentQuestions.length}</h2>
+ <p>${percent}% • Attempted ${attempted} questions</p>
+ </div><h3 style="margin:20px 0">Answer Explanations</h3>${review}`;
+ document.querySelectorAll('#testArea input').forEach(x=>x.disabled=true);
+ document.querySelector('#testArea button').disabled=true;
+ updateDashboard();
+}
+
+// NOTES
+function saveNote(){
+ let title=document.getElementById('noteTitle').value.trim();
+ let text=document.getElementById('noteText').value.trim();
+ let subject=document.getElementById('noteSubject').value;
+ if(!title||!text){alert('Enter a title and your notes.');return;}
+ let notes=JSON.parse(localStorage.getItem('studoraNotes')||'[]');
+ notes.unshift({title,text,subject});
+ localStorage.setItem('studoraNotes',JSON.stringify(notes));
+ document.getElementById('noteTitle').value='';
+ document.getElementById('noteText').value='';
+ renderNotes();
+}
+function renderNotes(){
+ let notes=JSON.parse(localStorage.getItem('studoraNotes')||'[]');
+ document.getElementById('noteList').innerHTML=notes.map((n,i)=>
+ `<div class="list-item"><span class="tag">${n.subject}</span>
+ <h3>${n.title}</h3><p>${n.text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
+ <button class="outline-btn" onclick="deleteNote(${i})">Delete</button></div>`
+ ).join('')||'<p class="muted">No notes saved yet.</p>';
+ document.getElementById('savedNotes').innerText=notes.length;
+}
+function deleteNote(i){
+ let n=JSON.parse(localStorage.getItem('studoraNotes')||'[]');
+ n.splice(i,1);localStorage.setItem('studoraNotes',JSON.stringify(n));renderNotes();
+}
+
+// PLANNER
+function addPlan(){
+ let date=document.getElementById('planDate').value;
+ let task=document.getElementById('planTask').value.trim();
+ let subject=document.getElementById('planSubject').value;
+ if(!date||!task){alert('Enter a date and task.');return;}
+ let plans=JSON.parse(localStorage.getItem('studoraPlans')||'[]');
+ plans.push({date,task,subject,done:false});
+ localStorage.setItem('studoraPlans',JSON.stringify(plans));
+ document.getElementById('planTask').value='';
+ renderPlans();
+}
+function renderPlans(){
+ let plans=JSON.parse(localStorage.getItem('studoraPlans')||'[]');
+ document.getElementById('planList').innerHTML=plans.map((p,i)=>
+ `<div class="list-item">
+ <span class="tag">${p.subject}</span><span class="tag">${p.date}</span>
+ <label><input type="checkbox" style="width:auto" ${p.done?'checked':''} onchange="togglePlan(${i})"> ${p.task}</label>
+ <button class="outline-btn" onclick="deletePlan(${i})">Remove</button>
+ </div>`
+ ).join('')||'<p class="muted">Your study plan is empty.</p>';
+}
+function togglePlan(i){
+ let p=JSON.parse(localStorage.getItem('studoraPlans')||'[]');
+ p[i].done=!p[i].done;localStorage.setItem('studoraPlans',JSON.stringify(p));renderPlans();
+}
+function deletePlan(i){
+ let p=JSON.parse(localStorage.getItem('studoraPlans')||'[]');
+ p.splice(i,1);localStorage.setItem('studoraPlans',JSON.stringify(p));renderPlans();
+}
+
+// DOUBT WORKSPACE
+function sendDoubt(){
+ let q=document.getElementById('tutorQuestion').value.trim();
+ let s=document.getElementById('tutorSubject').value;
+ if(!q){alert('Write your question first.');return;}
+ document.getElementById('tutorResult').innerHTML=
+ `<div class="result"><b>Question prepared</b><p>${s}: ${q.replace(/</g,'&lt;')}</p>
+ <p class="muted">An AI service needs to be connected before automated answers can be generated.</p></div>`;
+}
+
+// ANALYTICS
+function updateDashboard(){
+ let h=JSON.parse(localStorage.getItem('studoraResults')||'[]');
+ let best=h.length?Math.max(...h.map(x=>x.percent)):0;
+ let avg=h.length?Math.round(h.reduce((a,x)=>a+x.percent,0)/h.length):0;
+ document.getElementById('totalTests').innerText=h.length;
+ document.getElementById('bestScore').innerText=best+'%';
+ document.getElementById('pTests').innerText=h.length;
+ document.getElementById('pAverage').innerText=avg+'%';
+ document.getElementById('pBest').innerText=best+'%';
+ document.getElementById('resultList').innerHTML=h.slice(0,10).map(x=>
+ `<div class="list-item"><b>${x.date}</b>
+ <p>${x.score}/${x.total} correct • ${x.percent}%</p>
+ <div class="progress"><div style="width:${x.percent}%"></div></div></div>`
+ ).join('')||'<p class="muted">Complete your first test to see results.</p>';
+}
+renderTopics();
+renderNotes();
+renderPlans();
+updateDashboard();
+document.getElementById('planDate').value=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
